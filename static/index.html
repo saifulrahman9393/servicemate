@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ServiceMate</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <header>
+    <h1>ServiceMate</h1>
+    <p>Never miss a service date or a warranty expiry again.</p>
+  </header>
+
+  <main>
+    <section class="summary">
+      <div class="stat"><span id="total">0</span>Items</div>
+      <div class="stat"><span id="overdue">0</span>Overdue</div>
+      <div class="stat"><span id="soon">0</span>Due soon</div>
+      <div class="stat"><span id="warranty">0</span>Warranties expiring</div>
+    </section>
+
+    <section class="panel">
+      <h2>Add an item</h2>
+      <form id="item-form">
+        <label>Name
+          <input type="text" name="name" placeholder="Honda Activa" required>
+        </label>
+        <label>Category
+          <select name="category">
+            <option>Vehicle</option>
+            <option>Home appliance</option>
+            <option>Electronics</option>
+            <option>Other</option>
+          </select>
+        </label>
+        <label>Last service date
+          <input type="date" name="last_service" required>
+        </label>
+        <label>Service every (days)
+          <input type="number" name="interval_days" min="1" placeholder="180" required>
+        </label>
+        <label>Warranty ends (optional)
+          <input type="date" name="warranty_end">
+        </label>
+        <label>Notes (optional)
+          <input type="text" name="notes" placeholder="Service centre: ABC Motors">
+        </label>
+        <button type="submit">Add item</button>
+      </form>
+      <p id="message" class="error"></p>
+    </section>
+
+    <section>
+      <h2>Your items</h2>
+      <div id="item-list"></div>
+    </section>
+  </main>
+
+  <script src="/static/script.js"></script>
+</body>
+</html>
